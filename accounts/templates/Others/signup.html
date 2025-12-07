@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Signup Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .login-container input[type="text"],
+        .login-container input[type="password"],
+        .login-container select {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .login-container input:focus,
+        .login-container select:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 8px #4facfe;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #4facfe;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-container button:hover {
+            background: #00f2fe;
+        }
+
+        .login-container .forgot-password {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #4facfe;
+            text-decoration: none;
+        }
+
+        .login-container .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .farmer-fields {
+            display: none;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>Sign Up</h2>
+        <form method="post">
+            {% csrf_token %}
+            <select name="role" id="role" required>
+                <option value="">-- Select Role --</option>
+                <option value="Farmer">Register as Farmer</option>
+                <option value="Customer">Register as Customer</option>
+            </select>
+
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="email" placeholder="Email" required>
+            <input type="text" name="contact_no" placeholder="Contact No" required>
+            <input type="text" name="address" placeholder="Address" required>
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <!-- Extra fields for Farmers -->
+            <div class="farmer-fields" id="farmerFields">
+                <input type="text" name="farm_area" placeholder="Farm Area (in acres)">
+                <input type="text" name="farm_location" placeholder="Farm Location">
+                <input type="text" name="crop_type" placeholder="Primary Crop Type">
+            </div>
+
+            <button type="submit">Register</button>
+            <a href="{% url 'login' %}" class="forgot-password">Already Have Account?</a>
+        </form>
+
+    </div>
+
+    <script>
+        const roleSelect = document.getElementById('role');
+        const farmerFields = document.getElementById('farmerFields');
+
+        roleSelect.addEventListener('change', function () {
+            if (this.value === 'Farmer') {
+                farmerFields.style.display = 'block';
+            } else {
+                farmerFields.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

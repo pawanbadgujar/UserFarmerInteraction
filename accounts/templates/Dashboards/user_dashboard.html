@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #f4f7fa;
+        }
+
+        /* Header */
+        header {
+            background-color: #3b82f6;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .wallet {
+            background-color: #2563eb;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .cart-icon {
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* Product card */
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-details h3 {
+            margin: 0 0 10px;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .product-details p {
+            margin: 0 0 15px;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .product-details .price {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+
+        .product-details button {
+            padding: 10px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .product-details button:hover {
+            background-color: #2563eb;
+        }
+
+        /* Responsive */
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>User Dashboard</h1>
+        <div class="header-right">
+            <div class="wallet">Wallet: $<span id="walletAmount">120</span></div>
+            <div class="cart-icon" title="Cart">🛒</div>
+            <div class="profile">
+                <img src="https://via.placeholder.com/40" alt="Profile">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Product Grid -->
+        <div class="products" id="productGrid">
+            <!-- Product cards will be added here dynamically -->
+        </div>
+
+    </div>
+
+    <script>
+        // Sample products
+        const products = [
+            { name: "Fresh Wheat", price: 20, image: "https://via.placeholder.com/300x180?text=Wheat" },
+            { name: "Organic Rice", price: 25, image: "https://via.placeholder.com/300x180?text=Rice" },
+            { name: "Tomatoes", price: 15, image: "https://via.placeholder.com/300x180?text=Tomatoes" },
+            { name: "Corn", price: 18, image: "https://via.placeholder.com/300x180?text=Corn" },
+            { name: "Potatoes", price: 12, image: "https://via.placeholder.com/300x180?text=Potatoes" },
+            { name: "Carrots", price: 10, image: "https://via.placeholder.com/300x180?text=Carrots" },
+        ];
+
+        const productGrid = document.getElementById('productGrid');
+
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.classList.add('product-card');
+            card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-details">
+                <h3>${product.name}</h3>
+                <p>High quality farm product</p>
+                <div class="price">$${product.price}</div>
+                <button onclick="addToCart('${product.name}', ${product.price})">Add to Cart</button>
+            </div>
+        `;
+            productGrid.appendChild(card);
+        });
+
+        function addToCart(name, price) {
+            alert(`${name} ($${price}) added to cart!`);
+        }
+    </script>
+
+</body>
+
+</html>
